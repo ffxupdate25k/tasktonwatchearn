@@ -26,7 +26,7 @@ btn.addEventListener("click", () => {
   btn.disabled = true;
   title.innerHTML = "Opening rewarded ad...";
 
-  show_11702925().then(async () => {
+  show_12477889().then(async () => {
 
     if (current < TOTAL) {
       current++;
