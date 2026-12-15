@@ -3,86 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TON Views</title>
-
+  <meta name="theme-color" content="#eaf7ff">
+  <title>Gram Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
-  <!-- Telegram Mini App -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-<div class="container">
-
-  <div class="top">
-    <span class="live">● Task in progress</span>
-    <span class="session">SESSION LIVE</span>
-  </div>
-
-  <!-- TASK CARD -->
-  <div id="taskCard" class="card">
-
-    <div class="gem">💠</div>
-
-    <p class="label">Total Reward</p>
-
-    <h1>0.012 <span>TON</span></h1>
-
-    <p class="sub">0.002 TON per ad • 4 ads</p>
-
-    <div class="progressBar">
-      <div id="progress" class="progress"></div>
-    </div>
-
-    <div class="row">
-      <b>Ad Progress</b>
-      <span id="counter">0/4</span>
-    </div>
-
-    <div class="statusBox">
-      <div class="dot"></div>
-
-      <div>
-        <b id="title">Ad 1 is ready</b>
-        <p>Tap the button to start</p>
+  <main class="container">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-logo" aria-label="Gram logo">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="gramGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#b9e8ff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#gramGradient)"/>
+            <path d="M32.4 17.1c-2-2.2-4.8-3.4-8.1-3.4-6.4 0-11.2 4.6-11.2 10.6 0 6.1 4.6 10.7 10.8 10.7 3.3 0 6.1-1.2 8.1-3.5v-8.1H22.1v4.2h4.8v2.1c-.9.7-1.9 1-3.1 1-3.4 0-5.8-2.7-5.8-6.4 0-3.6 2.4-6.3 5.8-6.3 1.9 0 3.5.7 4.8 2.1z" fill="#168bc8"/>
+          </svg>
+        </div>
+        <div>
+          <strong>GRAM</strong>
+          <span>REWARDS</span>
+        </div>
       </div>
-    </div>
+      <div class="live-pill"><span class="live-dot"></span> SESSION LIVE</div>
+    </header>
 
-    <button id="watchBtn">
-      ▶ Watch Ad 1 of 4
-    </button>
+    <section id="taskCard" class="card main-card">
+      <div class="card-glow"></div>
+      <div class="coin-wrap">
+        <div class="coin">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M32.4 17.1c-2-2.2-4.8-3.4-8.1-3.4-6.4 0-11.2 4.6-11.2 10.6 0 6.1 4.6 10.7 10.8 10.7 3.3 0 6.1-1.2 8.1-3.5v-8.1H22.1v4.2h4.8v2.1c-.9.7-1.9 1-3.1 1-3.4 0-5.8-2.7-5.8-6.4 0-3.6 2.4-6.3 5.8-6.3 1.9 0 3.5.7 4.8 2.1z" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="coin-spark spark-a">✦</span>
+        <span class="coin-spark spark-b">✧</span>
+      </div>
 
-    <div class="reward">+0.002 TON</div>
+      <p class="eyebrow">YOUR TOTAL REWARD</p>
+      <h1>0.0028 <span>GRAM</span></h1>
+      <p class="sub">Complete all 4 ads to unlock your reward</p>
 
-  </div>
+      <div class="progress-section">
+        <div class="progress-heading">
+          <b>Ad progress</b>
+          <span id="counter">0/4</span>
+        </div>
+        <div class="progressBar"><div id="progress" class="progress"></div></div>
+        <div class="steps" aria-hidden="true">
+          <span class="step active"></span><span class="step"></span><span class="step"></span><span class="step"></span>
+        </div>
+      </div>
 
-  <!-- SUCCESS CARD -->
-  <div id="successCard" class="card success">
+      <div class="statusBox">
+        <div class="status-icon"><span class="pulse"></span><span class="play-mini">▶</span></div>
+        <div class="status-copy">
+          <b id="title">Ad 1 is ready</b>
+          <p id="statusText">Tap below to start watching</p>
+        </div>
+        <span class="status-arrow">›</span>
+      </div>
 
-    <div class="tick">✓</div>
+      <button id="watchBtn" class="watch-btn">
+        <span class="button-play">▶</span>
+        <span>Watch Ad 1 of 4</span>
+        <span class="button-shine"></span>
+      </button>
+      <p class="secure-note"><span>✦</span> Secure reward verification</p>
+    </section>
 
-    <h2>Reward Confirmed</h2>
+    <section id="successCard" class="card success">
+      <div class="success-orbit"><div class="tick">✓</div></div>
+      <p class="eyebrow">MISSION COMPLETED</p>
+      <h2>Reward Confirmed!</h2>
+      <p class="success-copy">All 4 ads have been watched and verified successfully.</p>
+      <div class="success-reward">
+        <span>Total reward</span>
+        <strong>+0.0028 <small>GRAM</small></strong>
+      </div>
+      <div class="tags"><span>✓ Verified</span><span>✦ Complete</span><span>◈ Secure</span></div>
+    </section>
 
-    <p>All 4 ads watched and verified.</p>
+    <footer>Powered by <b>GRAM</b> <span>•</span> Rewards made simple</footer>
+  </main>
 
-    <div class="big">+0.008 TON</div>
-
-    <div class="tags">
-      <span>Verified</span>
-      <span>Instant</span>
-      <span>On-chain</span>
-    </div>
-
-  </div>
-
-</div>
-
-<!-- Monetag SDK -->
-<script src="//libtl.com/sdk.js"
-        data-zone="12477889"
-        data-sdk="show_12477889"></script>
-
-<script src="script.js"></script>
-
+  <script src="//libtl.com/sdk.js" data-zone="12477889" data-sdk="show_12477889"></script>
+  <script src="script.js"></script>
 </body>
-  </html>
+</html>
